@@ -2,7 +2,23 @@
 
 [ext_resource type="Script" uid="uid://drwgjdbfvyx7g" path="res://scripts/NumeracyBlocks.gd" id="1_s35vk"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_s35vk"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_62hji"]
+bg_color = Color(0.48235294, 0.48235294, 0.48235294, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_46ms3"]
 size = Vector2(216, 64)
@@ -37,10 +53,6 @@ text = "Mode: "
 [node name="TierButton" type="Button" parent="UILayer/TopBar" unique_id=1558136239]
 layout_mode = 2
 text = "Range: "
-
-[node name="TargetLabel" type="Label" parent="UILayer/TopBar" unique_id=1472350889]
-layout_mode = 2
-label_settings = SubResource("LabelSettings_s35vk")
 
 [node name="CurrentTotalLabel" type="Label" parent="UILayer/TopBar" unique_id=1117068840]
 layout_mode = 2
@@ -77,8 +89,40 @@ text = "Clear Blocks"
 layout_mode = 2
 text = "Check Answer"
 
-[node name="FeedbackLabel" type="Label" parent="UILayer/BottomBar" unique_id=611050489]
-layout_mode = 2
+[node name="TargetLabel" type="Label" parent="UILayer" unique_id=1224083398]
+z_index = 100
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.5
+offset_right = 100.5
+offset_bottom = 32.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_type_variation = &"HeaderSmall"
+theme_override_styles/normal = SubResource("StyleBoxFlat_62hji")
+text = "Target Goes Here"
+horizontal_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="UILayer" unique_id=611050489]
+z_index = 100
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.5
+offset_top = -32.0
+offset_right = 100.5
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_type_variation = &"HeaderSmall"
+theme_override_styles/normal = SubResource("StyleBoxFlat_62hji")
+text = "Feedback Goes Here"
+horizontal_alignment = 1
 
 [node name="TrashArea" type="Area2D" parent="." unique_id=1258148642]
 

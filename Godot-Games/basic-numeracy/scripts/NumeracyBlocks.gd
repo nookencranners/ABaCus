@@ -4,6 +4,23 @@ const BLOCK_1_SCENE: PackedScene = preload("res://scenes/blocks/block_1_one_unit
 const BLOCK_10_SCENE: PackedScene = preload("res://scenes/blocks/block_10_ten_unit.tscn")
 const BLOCK_100_SCENE: PackedScene = preload("res://scenes/blocks/block_100_hundred_unit.tscn")
 
+const BLOCK_PALETTE: Array[Color] = [
+	Color("FF4E4E"), # 1. Red
+	Color("FF4EB1"), # 3. Purple
+	Color("BF4EFF"), # 4. Blue (1)
+	Color("744EFF"), # 4. Blue (1)
+	Color("4E5CFF"), # 5. Blue (2)
+	Color("4EB0FF"), # 6. Green (1)
+	Color("4EFFD7"), # 7. Green (2)
+	Color("6BFF4E"), # 8. Yellow
+	Color("F9FF4E"), # 9. Orange (1)
+	Color("FF9D4E"), # 10. Orange (2)
+]
+
+var _color_index_1: int = 9
+var _color_index_10: int = 9
+var _color_index_100: int = 9
+
 enum Mode { PRACTICE, REAL }
 enum Tier { TIER_10, TIER_100, TIER_1000 }
 
@@ -21,7 +38,6 @@ var active_dragged_block: Area2D = null
 
 @onready var mode_button: Button = $UILayer/TopBar/ModeButton
 @onready var tier_button: Button = $UILayer/TopBar/TierButton
-@onready var target_label: Label = $UILayer/TopBar/TargetLabel
 @onready var total_label: Label = $UILayer/TopBar/CurrentTotalLabel
 
 @onready var spawn_1_button: Button = $UILayer/SpawnerBar/Spawn1Button
@@ -30,7 +46,9 @@ var active_dragged_block: Area2D = null
 
 @onready var clear_button: Button = $UILayer/BottomBar/ClearButton
 @onready var check_button: Button = $UILayer/BottomBar/CheckButton
-@onready var feedback_label: Label = $UILayer/BottomBar/FeedbackLabel
+
+@onready var target_label: Label = $UILayer/TargetLabel
+@onready var feedback_label: Label = $UILayer/FeedbackLabel
 
 @onready var trash_area: Area2D = $TrashArea
 @onready var trash_visual: CanvasItem = $TrashArea/TrashVisual
@@ -38,10 +56,20 @@ var active_dragged_block: Area2D = null
 const TRASH_NORMAL_COLOR := Color(1.0, 0.55, 0.55, 0.4)
 const TRASH_HOVER_COLOR := Color(1.0, 0.3, 0.3, 0.8)
 
+const TARGET_TOP_MARGIN: float = 24.0
+const FEEDBACK_FADE_DURATION: float = 0.5
+const FEEDBACK_BOTTOM_MARGIN: float = 24.0
+var default_feedback_pos: Vector2 = Vector2.ZERO
+var default_target_pos: Vector2 = Vector2.ZERO
+var _feedback_tween: Tween
 
 func _ready() -> void:
 	_apply_tier_rules()
 	_start_round()
+	default_feedback_pos = _get_bottom_center_pos()
+	feedback_label.position = default_feedback_pos
+	default_target_pos = _get_top_center_pos()
+	target_label.position = default_target_pos
 
 
 func _get_max_number() -> int:
@@ -78,31 +106,34 @@ func _start_round() -> void:
 		mode_button.text = "Mode: Practice"
 		target_label.text = "Practice: Count the Blocks"
 		check_button.visible = false
-		feedback_label.text = "Explore Numbers by Adding Blocks!"
+		_show_feedback("Explore Numbers by Adding Blocks!", false)
 	else:
 		mode_button.text = "Mode: Game"
 		target_number = randi_range(0, _get_max_number())
 		target_label.text = "Make: " + str(target_number)
 		check_button.visible = true
-		feedback_label.text = "Build " + str(target_number) + " using the Blocks!"
+		_show_feedback("Build " + str(target_number) + " using the Blocks!", false)
 
-func _spawn_block(scene: PackedScene) -> void:
-	
-	var block := scene.instantiate() as Area2D
-	block.global_position = spawn_point.global_position
-	
-	var offset_step := blocks_container.get_child_count() % 6
-	block.global_position += Vector2(offset_step * 24.0, offset_step * 12.0)
-	
-	if block.has_signal("block_pressed"):
-		block.block_pressed.connect(_on_block_pressed)
-	if block.has_signal("block_released"):
-		block.block_released.connect(_on_block_released)
+func _spawn_block(scene: PackedScene, color_index: int) -> void:	
+	if current_total < _get_max_number():
+		var block := scene.instantiate() as Area2D
+		block.global_position = spawn_point.global_position
 		
+		var sprite: Sprite2D = block.get_node_or_null("BlockSprite") as Sprite2D
+		sprite.modulate = BLOCK_PALETTE[color_index % 10]
+		
+		var offset_step := blocks_container.get_child_count() % 6
+		block.global_position += Vector2(offset_step * 24.0, offset_step * 12.0)
+		
+		if block.has_signal("block_pressed"):
+			block.block_pressed.connect(_on_block_pressed)
+		if block.has_signal("block_released"):
+			block.block_released.connect(_on_block_released)
 	
-	blocks_container.add_child(block)
-	_recalculate_total()
-
+		blocks_container.add_child(block)
+		_recalculate_total()
+	else:
+		_show_feedback("Maximum blocks for this range reached!\nTry removing some blocks first.", true, Color.INDIAN_RED, 2.0)
 
 func _on_block_pressed(block: Area2D) -> void:
 	if active_dragged_block != null:
@@ -169,6 +200,7 @@ func _process(delta: float) -> void:
 	_recalculate_total()
 	_update_trash_highlight()
 
+
 func _update_trash_highlight() -> void:
 	if trash_visual == null:
 		return
@@ -201,6 +233,58 @@ func _is_pointer_over_trash() -> bool:
 	
 	return false
 
+# ---- LABEL FUNCTIONS ----
+
+# --- TARGET LABEL FUNCTIONS ---
+
+func _get_top_center_pos() -> Vector2:
+	target_label.reset_size()
+	var screen_size: Vector2 = get_viewport_rect().size
+	var x: float = (screen_size.x - target_label.size.x) * 0.5
+	var y: float = (target_label.size.y + TARGET_TOP_MARGIN)
+	return Vector2(x, y)
+
+# --- FEEDBACK LABEL FUNCTIONS ---
+
+func _get_bottom_center_pos() -> Vector2:
+	feedback_label.reset_size()
+	var screen_size: Vector2 = get_viewport_rect().size
+	var x: float = (screen_size.x - feedback_label.size.x) * 0.5
+	var y: float = (screen_size.y - feedback_label.size.y - FEEDBACK_BOTTOM_MARGIN)
+	return Vector2(x, y)
+
+func _show_feedback(message: String, center_screen: bool = false, color: Color = Color.WHITE, auto_hide_sec: float = 0.0) -> void:
+	if _feedback_tween and _feedback_tween.is_valid():
+		_feedback_tween.kill()
+	
+	var target_color: Color = color
+	target_color.a = 1.0
+	
+	feedback_label.text = message
+	feedback_label.modulate = color
+	feedback_label.visible = true
+	
+	feedback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	
+	default_feedback_pos = _get_bottom_center_pos()
+	
+	if center_screen:
+		var screen_size: Vector2 = get_viewport_rect().size
+		feedback_label.position = (screen_size - feedback_label.size) * 0.5
+	else:
+		feedback_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		feedback_label.position = default_feedback_pos
+	
+	if auto_hide_sec > 0.0:
+		_feedback_tween = create_tween()
+		_feedback_tween.tween_interval(auto_hide_sec)
+		_feedback_tween.tween_property(feedback_label, "modulate:a", 0.0, FEEDBACK_FADE_DURATION) \
+			.set_trans(Tween.TRANS_SINE) \
+			.set_ease(Tween.EASE_IN)
+		_feedback_tween.tween_callback(func():
+			feedback_label.visible = false
+			feedback_label.position = default_feedback_pos
+		)
 
 # ----- Button Signals Functions -----
 
@@ -228,20 +312,31 @@ func _on_tier_button_pressed() -> void:
 # --- Spawner Bar Buttons ---
 
 func _on_spawn_1_button_pressed() -> void:
-	_spawn_block(BLOCK_1_SCENE)
+	_color_index_1 += 1
+	_spawn_block(BLOCK_1_SCENE, _color_index_1)
 
 func _on_spawn_10_button_pressed() -> void:
-	_spawn_block(BLOCK_10_SCENE)
+	_color_index_10 += 1
+	_spawn_block(BLOCK_10_SCENE, _color_index_10)
 
 func _on_spawn_100_button_pressed() -> void:
-	_spawn_block(BLOCK_100_SCENE)
+	_color_index_100 += 1
+	_spawn_block(BLOCK_100_SCENE, _color_index_100)
 
 
 # --- Bottom Bar Buttons ---
 
 func _on_clear_button_pressed() -> void:
 	_clear_blocks()
-	feedback_label.text = "Cleared all blocks."
+	_color_index_1 = 9
+	_color_index_10 = 9
+	_color_index_100 = 9
+	_show_feedback(
+		"Cleared all blocks.",
+		false,
+		Color.LIGHT_SEA_GREEN,
+		2.0
+	) 
 
 func _on_check_button_pressed() -> void:
 	if current_mode != Mode.REAL:
@@ -249,10 +344,25 @@ func _on_check_button_pressed() -> void:
 	
 	attempts += 1
 	if current_total == target_number:
-		feedback_label.text = "Nice work! You built " + str(target_number) + " using the Blocks!"
-		await get_tree().create_timer(1.5).timeout
+		_show_feedback(
+			"Nice work! You built " + str(target_number) + " using the Blocks!",
+			true,
+			Color.LIGHT_SEA_GREEN,
+			2.0
+		) 
+		await get_tree().create_timer(2.5).timeout
 		_start_round()
 	elif current_total > target_number:
-		feedback_label.text = "Oops! Too high (" + str(current_total) + "). Try clearing or removing some Blocks."
+		_show_feedback(
+			"Oops! Too high (" + str(current_total) + ").\nTry clearing or removing some Blocks.",
+			true,
+			Color.INDIAN_RED,
+			2.0
+		)
 	else:
-		feedback_label.text = "Not enough just yet (" + str(current_total) + "). Keep adding more Blocks!"
+		_show_feedback(
+			"Not enough just yet (" + str(current_total) + ").\nKeep adding more Blocks!",
+			true,
+			Color.MEDIUM_ORCHID,
+			2.0
+		)
