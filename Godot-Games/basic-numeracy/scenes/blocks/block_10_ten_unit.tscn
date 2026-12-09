@@ -9,7 +9,7 @@ size = Vector2(471.8, 39.8)
 [node name="Block10TenUnit" unique_id=1127657636 instance=ExtResource("1_ritus")]
 unit_val = 10
 
-[node name="BlockColission" parent="." index="0" unique_id=398573458]
+[node name="BlockCollision" parent="." index="0" unique_id=398573458]
 position = Vector2(0.099998474, -0.099999905)
 shape = SubResource("RectangleShape2D_ai82y")
 

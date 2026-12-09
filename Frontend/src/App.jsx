@@ -8,18 +8,25 @@ import RegisterPage from './components/RegisterPage'
 import LoginPage from './components/LoginPage'
 import HomePage from './components/HomePage'
 import TeacherDashboard from './components/TeacherDashboard'
+import BasicNumeracy from './components/Games/BasicNumeracy'
 
 function App() {
   const [isSigning, setIsSigning] = useState(false);
   const [isLogging, setIsLogging] = useState(false);
   const [isViewingDashboard, setViewingDashboard] = useState(false);
+  const [isPlayingGame, setIsPlayingGame] = useState(false);
   const [count, setCount] = useState(0);
   const [userRole, setUserRole] = useState(0);
 
   return (
     <>
       <Header/>
-      {isSigning ? (
+      <button onClick={() => setIsPlayingGame(!isPlayingGame)}>
+        {isPlayingGame ? 'Back to app' : 'Play Basic Numeracy'}
+      </button>
+      {isPlayingGame ? (
+        <BasicNumeracy/>
+      ) : isSigning ? (
         <>
           {isLogging ? (
             <LoginPage

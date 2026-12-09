@@ -191,6 +191,14 @@
   border-radius: 8px;
 }
 
+.godot-game-frame {
+  display: block;
+  width: 100%;
+  height: min(80vh, 720px);
+  border: 0;
+  align-self: center;
+}
+
 .teacherDash {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

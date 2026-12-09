@@ -1,0 +1,790 @@
+[gd_scene format=3 uid="uid://ccnfv5vvbo5os"]
+
+[ext_resource type="Script" uid="uid://drwgjdbfvyx7g" path="res://scripts/NumeracyBlocks.gd" id="1_s35vk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e04w4"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.9490196, 0.5500001, 0.25882357, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jwu0b"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.42352942, 0.23716302, 0.11372551, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5k6s6"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.6901961, 0.40226716, 0.19215685, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yobx4"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.14117648, 0.0870098, 0.03921568, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="Gradient" id="Gradient_s35vk"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0.006024096, 1)
+colors = PackedColorArray(0.9647059, 0.87058824, 0.7137255, 1, 0.9647059, 0.87058824, 0.7137255, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xtja7"]
+gradient = SubResource("Gradient_s35vk")
+width = 176
+height = 96
+use_hdr = true
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_62hji"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.48235294, 0.48235294, 0.48235294, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s35vk"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.43365332, 0.6912153, 0.9540568, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rm75f"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.10523314, 0.36860606, 0.6083901, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fn23h"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2509266, 0.5689643, 0.87684625, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_teear"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.014576897, 0.11499121, 0.21212572, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06y02"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.4352941, 0.5647059, 0.9529412, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l2qjv"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.10588236, 0.19607843, 0.60784316, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5r1pa"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.25098044, 0.36372554, 0.8784314, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iodfc"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.014576897, 0.11499121, 0.21212572, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahdut"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.5485294, 0.4352941, 0.9529412, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2mcu"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.21568629, 0.10588236, 0.60784316, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tw8al"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.37352943, 0.25098044, 0.8784314, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ie48n"]
+resource_local_to_scene = true
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.014576897, 0.11499121, 0.21212572, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_46ms3"]
+size = Vector2(216, 64)
+
+[node name="NumeracyBlocks" type="Node2D" unique_id=1348102558]
+script = ExtResource("1_s35vk")
+
+[node name="PlayArea" type="ColorRect" parent="." unique_id=1207262503]
+z_index = -4096
+offset_right = 4000.0
+offset_bottom = 4000.0
+mouse_filter = 2
+color = Color(0.9647059, 0.87058824, 0.7137255, 1)
+
+[node name="Spawnpoint1" type="Marker2D" parent="PlayArea" unique_id=1761644541]
+z_index = 1000
+position = Vector2(375, 257)
+
+[node name="Spawnpoint10" type="Marker2D" parent="PlayArea" unique_id=415230987]
+z_index = 1000
+position = Vector2(722, 260)
+
+[node name="Spawnpoint100" type="Marker2D" parent="PlayArea" unique_id=2005209370]
+z_index = 1000
+position = Vector2(368, 360)
+
+[node name="BlocksContainer" type="Node2D" parent="PlayArea" unique_id=1669643763]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=191987804]
+
+[node name="TopBar" type="HBoxContainer" parent="UILayer" unique_id=2072834823]
+offset_left = 9.0
+offset_top = 10.0
+offset_right = 131.0
+offset_bottom = 50.0
+theme_override_constants/separation = 14
+
+[node name="ModeButton" type="Button" parent="UILayer/TopBar" unique_id=591399202]
+z_index = 200
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.69965345, 0.69965345, 0.69965345, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_e04w4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jwu0b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5k6s6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yobx4")
+text = "Mode: "
+
+[node name="Shadow" type="TextureRect" parent="UILayer/TopBar/ModeButton" unique_id=1125883652]
+z_index = -200
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.333
+offset_top = -124.5
+offset_right = 267.5
+offset_bottom = 119.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_xtja7")
+expand_mode = 3
+
+[node name="TierButton" type="Button" parent="UILayer/TopBar" unique_id=1558136239]
+z_index = 200
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.69965345, 0.69965345, 0.69965345, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_e04w4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jwu0b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5k6s6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yobx4")
+text = "Range: "
+
+[node name="Shadow" type="TextureRect" parent="UILayer/TopBar/TierButton" unique_id=1335963933]
+z_index = -200
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.333
+offset_top = -124.5
+offset_right = 267.5
+offset_bottom = 119.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_xtja7")
+expand_mode = 3
+
+[node name="CurrentTotalLabel" type="Label" parent="UILayer/TopBar" unique_id=1117068840]
+z_index = 200
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_62hji")
+horizontal_alignment = 1
+
+[node name="Shadow" type="TextureRect" parent="UILayer/TopBar/CurrentTotalLabel" unique_id=1982196018]
+z_index = -200
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.333
+offset_top = -124.5
+offset_right = 267.5
+offset_bottom = 119.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_xtja7")
+expand_mode = 3
+
+[node name="SpawnerBar" type="VBoxContainer" parent="UILayer" unique_id=246001124]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -51.5
+offset_right = 145.0
+offset_bottom = 51.5
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Spawn1Button" type="Button" parent="UILayer/SpawnerBar" unique_id=1020898934]
+z_index = 200
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.69965345, 0.69965345, 0.69965345, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_s35vk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_rm75f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fn23h")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_teear")
+text = "Spawn 1 Block"
+
+[node name="Shadow" type="TextureRect" parent="UILayer/SpawnerBar/Spawn1Button" unique_id=1224962316]
+z_index = -200
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.333
+offset_top = -124.5
+offset_right = 267.5
+offset_bottom = 119.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_xtja7")
+expand_mode = 3
+
+[node name="Spawn10Button" type="Button" parent="UILayer/SpawnerBar" unique_id=1544818832]
+z_index = 200
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.69965345, 0.69965345, 0.69965345, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_06y02")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_l2qjv")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5r1pa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_iodfc")
+text = "Spawn 10 Blocks"
+
+[node name="Shadow" type="TextureRect" parent="UILayer/SpawnerBar/Spawn10Button" unique_id=1565911481]
+z_index = -200
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.333
+offset_top = -124.5
+offset_right = 267.5
+offset_bottom = 119.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_xtja7")
+expand_mode = 3
+
+[node name="Spawn100Button" type="Button" parent="UILayer/SpawnerBar" unique_id=92679277]
+z_index = 200
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.69965345, 0.69965345, 0.69965345, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ahdut")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_t2mcu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tw8al")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ie48n")
+text = "Spawn 100 Blocks"
+
+[node name="Shadow" type="TextureRect" parent="UILayer/SpawnerBar/Spawn100Button" unique_id=1869888785]
+z_index = -200
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.333
+offset_top = -124.5
+offset_right = 267.5
+offset_bottom = 119.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_xtja7")
+expand_mode = 3
+
+[node name="BottomBar" type="HBoxContainer" parent="UILayer" unique_id=1206675644]
+offset_left = 9.0
+offset_top = 597.0
+offset_right = 242.0
+offset_bottom = 636.99994
+theme_override_constants/separation = 14
+
+[node name="ClearButton" type="Button" parent="UILayer/BottomBar" unique_id=1071116330]
+z_index = 200
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.69965345, 0.69965345, 0.69965345, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_e04w4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jwu0b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5k6s6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yobx4")
+text = "Clear Blocks"
+
+[node name="Shadow" type="TextureRect" parent="UILayer/BottomBar/ClearButton" unique_id=120257812]
+z_index = -200
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.333
+offset_top = -124.5
+offset_right = 267.5
+offset_bottom = 119.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_xtja7")
+expand_mode = 3
+
+[node name="CheckButton" type="Button" parent="UILayer/BottomBar" unique_id=1921842312]
+z_index = 200
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0.69965345, 0.69965345, 0.69965345, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_e04w4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jwu0b")
+theme_override_styles/hover = SubResource("StyleBoxFlat_5k6s6")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_yobx4")
+text = "Check Answer"
+
+[node name="Shadow" type="TextureRect" parent="UILayer/BottomBar/CheckButton" unique_id=474075752]
+z_index = -200
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.333
+offset_top = -124.5
+offset_right = 267.5
+offset_bottom = 119.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_xtja7")
+expand_mode = 3
+
+[node name="TargetLabel" type="Label" parent="UILayer" unique_id=1224083398]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.5
+offset_right = 100.5
+offset_bottom = 32.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_type_variation = &"HeaderSmall"
+theme_override_styles/normal = SubResource("StyleBoxFlat_62hji")
+text = "Target Goes Here"
+horizontal_alignment = 1
+
+[node name="Shadow" type="TextureRect" parent="UILayer/TargetLabel" unique_id=1945129879]
+z_index = -200
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.333
+offset_top = -124.5
+offset_right = 267.5
+offset_bottom = 119.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_xtja7")
+expand_mode = 3
+
+[node name="FeedbackLabel" type="Label" parent="UILayer" unique_id=611050489]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.5
+offset_top = -32.0
+offset_right = 100.5
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_type_variation = &"HeaderSmall"
+theme_override_styles/normal = SubResource("StyleBoxFlat_62hji")
+text = "Feedback Goes Here"
+horizontal_alignment = 1
+
+[node name="Shadow" type="TextureRect" parent="UILayer/FeedbackLabel" unique_id=737417356]
+z_index = -200
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -268.333
+offset_top = -124.5
+offset_right = 267.5
+offset_bottom = 119.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_xtja7")
+expand_mode = 3
+
+[node name="TrashArea" type="Area2D" parent="UILayer" unique_id=1258148642]
+z_index = 150
+
+[node name="TrashCollision" type="CollisionShape2D" parent="UILayer/TrashArea" unique_id=5529073]
+z_index = 150
+shape = SubResource("RectangleShape2D_46ms3")
+
+[node name="TrashVisual" type="ColorRect" parent="UILayer/TrashArea" unique_id=983158855]
+z_index = 150
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -107.0
+offset_top = -31.0
+offset_right = 107.0
+offset_bottom = 31.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.55, 0.55, 0.4)
+
+[connection signal="pressed" from="UILayer/TopBar/ModeButton" to="." method="_on_mode_button_pressed"]
+[connection signal="pressed" from="UILayer/TopBar/TierButton" to="." method="_on_tier_button_pressed"]
+[connection signal="pressed" from="UILayer/SpawnerBar/Spawn1Button" to="." method="_on_spawn_1_button_pressed"]
+[connection signal="pressed" from="UILayer/SpawnerBar/Spawn10Button" to="." method="_on_spawn_10_button_pressed"]
+[connection signal="pressed" from="UILayer/SpawnerBar/Spawn100Button" to="." method="_on_spawn_100_button_pressed"]
+[connection signal="pressed" from="UILayer/BottomBar/ClearButton" to="." method="_on_clear_button_pressed"]
+[connection signal="pressed" from="UILayer/BottomBar/CheckButton" to="." method="_on_check_button_pressed"]
