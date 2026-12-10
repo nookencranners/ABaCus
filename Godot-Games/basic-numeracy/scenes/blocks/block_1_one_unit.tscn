@@ -7,11 +7,14 @@
 size = Vector2(40, 40)
 
 [node name="Block1OneUnit" type="Area2D" unique_id=1127657636]
+texture_filter = 1
 script = ExtResource("1_ai82y")
 
 [node name="BlockCollision" type="CollisionShape2D" parent="." unique_id=398573458]
+position = Vector2(24, 24)
 shape = SubResource("RectangleShape2D_46ms3")
 
 [node name="BlockSprite" type="Sprite2D" parent="." unique_id=982503133]
+position = Vector2(24, 24)
 scale = Vector2(3, 3)
 texture = ExtResource("2_4u3li")

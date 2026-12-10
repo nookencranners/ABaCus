@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://drwgjdbfvyx7g" path="res://scripts/NumeracyBlocks.gd" id="1_s35vk"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g74wt"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e04w4"]
 resource_local_to_scene = true
 content_margin_left = 4.0
@@ -397,6 +399,7 @@ expand_margin_bottom = 5.0
 size = Vector2(216, 64)
 
 [node name="NumeracyBlocks" type="Node2D" unique_id=1348102558]
+texture_filter = 2
 script = ExtResource("1_s35vk")
 
 [node name="PlayArea" type="ColorRect" parent="." unique_id=1207262503]
@@ -408,11 +411,11 @@ color = Color(0.9647059, 0.87058824, 0.7137255, 1)
 
 [node name="Spawnpoint1" type="Marker2D" parent="PlayArea" unique_id=1761644541]
 z_index = 1000
-position = Vector2(375, 257)
+position = Vector2(368, 360)
 
 [node name="Spawnpoint10" type="Marker2D" parent="PlayArea" unique_id=415230987]
 z_index = 1000
-position = Vector2(722, 260)
+position = Vector2(368, 360)
 
 [node name="Spawnpoint100" type="Marker2D" parent="PlayArea" unique_id=2005209370]
 z_index = 1000
@@ -422,12 +425,31 @@ position = Vector2(368, 360)
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=191987804]
 
-[node name="TopBar" type="HBoxContainer" parent="UILayer" unique_id=2072834823]
-offset_left = 9.0
-offset_top = 10.0
-offset_right = 131.0
-offset_bottom = 50.0
-theme_override_constants/separation = 14
+[node name="SideBar" type="Control" parent="UILayer" unique_id=1777263305]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="UILayer/SideBar" unique_id=1783787565]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.96862745, 0.9242341, 0.7215687, 1)
+
+[node name="SidebarArea" type="Area2D" parent="UILayer/SideBar" unique_id=343299181]
+position = Vector2(49, 217)
+
+[node name="SidebarColl" type="CollisionShape2D" parent="UILayer/SideBar/SidebarArea" unique_id=1652582315]
+shape = SubResource("RectangleShape2D_g74wt")
+
+[node name="TopBar" type="VBoxContainer" parent="UILayer" unique_id=918336092]
+offset_right = 145.0
+offset_bottom = 133.0
+theme_override_constants/separation = 20
 
 [node name="ModeButton" type="Button" parent="UILayer/TopBar" unique_id=591399202]
 z_index = 200
@@ -502,12 +524,14 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_tw8al")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_ie48n")
 text = "Spawn 100 Blocks"
 
-[node name="BottomBar" type="HBoxContainer" parent="UILayer" unique_id=1206675644]
-offset_left = 9.0
-offset_top = 597.0
-offset_right = 242.0
-offset_bottom = 636.99994
-theme_override_constants/separation = 14
+[node name="BottomBar" type="VBoxContainer" parent="UILayer" unique_id=590109443]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -103.0
+offset_right = 145.0
+grow_vertical = 0
+theme_override_constants/separation = 20
 
 [node name="ClearButton" type="Button" parent="UILayer/BottomBar" unique_id=1071116330]
 z_index = 200
@@ -568,6 +592,7 @@ horizontal_alignment = 1
 
 [node name="TrashArea" type="Area2D" parent="UILayer" unique_id=1258148642]
 z_index = 150
+position = Vector2(1081, 755)
 
 [node name="TrashCollision" type="CollisionShape2D" parent="UILayer/TrashArea" unique_id=5529073]
 z_index = 150
@@ -588,72 +613,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 0.55, 0.55, 0.4)
-
-[node name="ShadowBox" type="Control" parent="UILayer" unique_id=1981681732]
-z_index = -50
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="ShadowRight" type="ColorRect" parent="UILayer/ShadowBox" unique_id=1537607535]
-z_index = 100
-layout_mode = 1
-anchors_preset = 11
-anchor_left = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = 170.0
-grow_horizontal = 0
-grow_vertical = 2
-scale = Vector2(-1, 1)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(0.9019608, 0.6627451, 0.6627451, 0.5176471)
-
-[node name="ShadowUp" type="ColorRect" parent="UILayer/ShadowBox" unique_id=823999448]
-z_index = 100
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 170.0
-grow_horizontal = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(0.9019608, 0.6627451, 0.6627451, 0.5176471)
-
-[node name="ShadowLeft" type="ColorRect" parent="UILayer/ShadowBox" unique_id=2059405229]
-z_index = 100
-layout_mode = 1
-anchors_preset = 9
-anchor_bottom = 1.0
-offset_right = 170.0
-grow_vertical = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(0.9019608, 0.6627451, 0.6627451, 0.5176471)
-
-[node name="ShadowDown" type="ColorRect" parent="UILayer/ShadowBox" unique_id=2101269773]
-z_index = 100
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_bottom = 170.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(1, -1)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 2
-color = Color(0.9019608, 0.6627451, 0.6627451, 0.5176471)
 
 [connection signal="pressed" from="UILayer/TopBar/ModeButton" to="." method="_on_mode_button_pressed"]
 [connection signal="pressed" from="UILayer/TopBar/TierButton" to="." method="_on_tier_button_pressed"]

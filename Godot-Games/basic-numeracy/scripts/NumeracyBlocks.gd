@@ -5,16 +5,16 @@ const BLOCK_10_SCENE: PackedScene = preload("res://scenes/blocks/block_10_ten_un
 const BLOCK_100_SCENE: PackedScene = preload("res://scenes/blocks/block_100_hundred_unit.tscn")
 
 const BLOCK_PALETTE: Array[Color] = [
-	Color("FF4E4E"), # 1. Red
-	Color("FF4EB1"), # 3. Purple
-	Color("BF4EFF"), # 4. Blue (1)
-	Color("744EFF"), # 4. Blue (1)
-	Color("4E5CFF"), # 5. Blue (2)
-	Color("4EB0FF"), # 6. Green (1)
-	Color("4EFFD7"), # 7. Green (2)
-	Color("6BFF4E"), # 8. Yellow
-	Color("F9FF4E"), # 9. Orange (1)
-	Color("FF9D4E"), # 10. Orange (2)
+	Color("FF4E4E"),
+	Color("FF9D4E"),
+	Color("F9FF4E"),
+	Color("6BFF4E"),
+	Color("4EFFD7"),
+	Color("4EB0FF"),
+	Color("4E5CFF"),
+	Color("744EFF"),
+	Color("BF4EFF"),
+	Color("FF4EB1"),
 ]
 
 var _color_index_1: int = 9
@@ -65,6 +65,14 @@ var active_dragged_block: Area2D = null
 @onready var spawner_bar: Container = $UILayer/SpawnerBar
 @onready var bottom_bar: Container = $UILayer/BottomBar
 
+@onready var side_bar: Control = $UILayer/SideBar
+@onready var side_bar_color: ColorRect = $UILayer/SideBar/ColorRect
+@onready var sidebar_area: Area2D = $UILayer/SideBar/SidebarArea
+@onready var sidebar_collision: CollisionShape2D = $UILayer/SideBar/SidebarArea/SidebarColl
+
+const SIDEBAR_WIDTH: float = 180.0
+const SIDEBAR_PUSH_MARGIN: float = 8.0
+
 const TRASH_NORMAL_COLOR := Color(1.0, 0.55, 0.55, 0.4)
 const TRASH_HOVER_COLOR := Color(1.0, 0.302, 0.302, 1.0)
 
@@ -88,6 +96,12 @@ func _ready() -> void:
 	_start_round()
 	await get_tree().process_frame
 	_update_positions()
+
+func _process(delta: float) -> void:
+	_recalculate_total()
+	_update_trash_highlight()
+	_push_blocks_out_of_sidebar()
+
 
 func _get_max_number() -> int:
 	match current_tier:
@@ -135,7 +149,10 @@ func _start_round() -> void:
 	target_label.reset_size()
 
 func _spawn_block(scene: PackedScene, color_index: int, origin: Marker2D, offset_mult: int) -> void:	
-	if current_total < _get_max_number():
+	if current_mode == Mode.REAL and current_total >= _get_max_number():
+		return
+	
+	else:
 		var block := scene.instantiate() as Area2D
 		var base_pos: Vector2 = origin.global_position if origin else spawn_point1.global_position
 		
@@ -149,11 +166,9 @@ func _spawn_block(scene: PackedScene, color_index: int, origin: Marker2D, offset
 			block.block_pressed.connect(_on_block_pressed)
 		if block.has_signal("block_released"):
 			block.block_released.connect(_on_block_released)
-	
+		
 		blocks_container.add_child(block)
 		_recalculate_total()
-	else:
-		_show_feedback("Maximum blocks for this range reached!\nTry removing some blocks first.", true, Color.INDIAN_RED, 2.0)
 
 func _on_block_pressed(block: Area2D) -> void:
 	if active_dragged_block != null:
@@ -213,9 +228,7 @@ func _clear_blocks() -> void:
 	_block_100_total = 0
 
 
-func _process(delta: float) -> void:
-	_recalculate_total()
-	_update_trash_highlight()
+
 
 func _update_trash_highlight() -> void:
 	if trash_visual == null:
@@ -260,13 +273,13 @@ func _get_trash_pos() -> Vector2:
 func _get_top_center_pos() -> Vector2:
 	target_label.reset_size()
 	var vp_size: Vector2 = get_viewport_rect().size
-	var x: float = (vp_size.x - target_label.size.x) * 0.5
+	var x: float = ((vp_size.x - target_label.size.x) * 0.5) + (SIDEBAR_WIDTH * 0.2)
 	return Vector2(x, TARGET_TOP_MARGIN)
 
 func _get_bottom_center_pos() -> Vector2:
 	feedback_label.reset_size()
 	var vp_size: Vector2 = get_viewport_rect().size
-	var x: float = (vp_size.x - feedback_label.size.x) * 0.5
+	var x: float = ((vp_size.x - feedback_label.size.x) * 0.5) + (SIDEBAR_WIDTH * 0.2)
 	var y: float = vp_size.y - feedback_label.size.y - FEEDBACK_BOTTOM_MARGIN
 	return Vector2(x, y)
 
@@ -296,7 +309,6 @@ func _get_bottom_bar_pos() -> Vector2:
 	return Vector2(BAR_MARGIN.x, y)
 
 func _update_positions() -> void:
-	
 	_update_spawnpoints()
 	
 	if top_bar:
@@ -321,15 +333,68 @@ func _update_positions() -> void:
 			feedback_label.position = _get_screen_center_pos(feedback_label)
 		else:
 			feedback_label.position = default_feedback_pos
+	
+	_update_sidebar()
 
 func _update_spawnpoints() -> void:
 	var vp_size: Vector2 = get_viewport_rect().size
 	if spawn_point1:
 		spawn_point1.position = Vector2(vp_size.x * 0.28, vp_size.y * 0.22)
 	if spawn_point10:
-		spawn_point10.position = Vector2(vp_size.x * 0.48, vp_size.y * 0.22)
+		spawn_point10.position = Vector2(vp_size.x * 0.38, vp_size.y * 0.22)
 	if spawn_point100:
-		spawn_point100.position = Vector2(vp_size.x * 0.68, vp_size.y * 0.22)
+		spawn_point100.position = Vector2(vp_size.x * 0.28, vp_size.y * 0.34)
+
+func _update_sidebar() -> void:
+	var vp_size: Vector2 = get_viewport_rect().size
+	if side_bar:
+		side_bar.position = Vector2.ZERO
+		side_bar.size = Vector2(SIDEBAR_WIDTH, vp_size.y)
+	
+	if side_bar_color:
+		side_bar_color.position = Vector2.ZERO
+		side_bar_color.size = Vector2(SIDEBAR_WIDTH, vp_size.y)
+	
+	if sidebar_area:
+		sidebar_area.position = Vector2.ZERO
+	
+	if sidebar_collision:
+		if sidebar_collision.shape == null:
+			sidebar_collision.shape = RectangleShape2D.new()
+		if sidebar_collision.shape is RectangleShape2D:
+			var rect_shape := sidebar_collision.shape as RectangleShape2D
+			rect_shape.size = Vector2(SIDEBAR_WIDTH, vp_size.y)
+			sidebar_collision.position = Vector2(SIDEBAR_WIDTH * 0.5, vp_size.y * 0.5)
+
+func _push_blocks_out_of_sidebar() -> void:
+	var min_x: float = SIDEBAR_WIDTH + SIDEBAR_PUSH_MARGIN
+	var vp_size: Vector2 = get_viewport_rect().size
+	
+	for child in blocks_container.get_children():
+		var block := child as Node2D
+		if block == null or not is_instance_valid(block):
+			continue
+	
+		var block_size: Vector2 = _get_block_size(block)
+		var max_x: float = maxf(min_x, vp_size.x - SIDEBAR_PUSH_MARGIN - block_size.x)
+		var max_y: float = maxf(0.0, vp_size.y - SIDEBAR_PUSH_MARGIN - block_size.y)
+	
+		if block.global_position.x < min_x:
+			block.global_position.x = min_x
+		elif block.global_position.x > max_x:
+			block.global_position.x = max_x
+	
+		if block.global_position.y < SIDEBAR_PUSH_MARGIN:
+			block.global_position.y = SIDEBAR_PUSH_MARGIN
+		elif block.global_position.y > max_y:
+			block.global_position.y = max_y
+
+func _get_block_size(block: Node2D) -> Vector2:
+	var sprite := block.get_node_or_null("BlockSprite") as Sprite2D
+	if sprite and sprite.texture:
+		return sprite.texture.get_size() * sprite.global_scale.abs()
+	
+	return Vector2.ZERO
 
 # --- TARGET LABEL FUNCTIONS ---
 
@@ -403,18 +468,27 @@ func _on_tier_button_pressed() -> void:
 # --- Spawner Bar Buttons ---
 
 func _on_spawn_1_button_pressed() -> void:
+	if current_total > _get_max_number() - 1 and current_mode == Mode.REAL:
+		_show_feedback("Placing this block will exceed the limit!\nTry removing some blocks first.", true, Color.INDIAN_RED, 2.0)
+		return
 	_color_index_1 += 1
 	_spawn_block(BLOCK_1_SCENE, _color_index_1, spawn_point1, _block_1_total)
 	_block_1_total += 1
 	
 
 func _on_spawn_10_button_pressed() -> void:
+	if current_total > _get_max_number() - 10 and current_mode == Mode.REAL:
+		_show_feedback("Placing this block will exceed the limit!\nTry removing some blocks first.", true, Color.INDIAN_RED, 2.0)
+		return
 	_color_index_10 += 1
 	_spawn_block(BLOCK_10_SCENE, _color_index_10, spawn_point10, _block_10_total)
 	_block_10_total += 1
 	
 
 func _on_spawn_100_button_pressed() -> void:
+	if current_total > _get_max_number() - 100 and current_mode == Mode.REAL:
+		_show_feedback("Placing this block will exceed the limit!\nTry removing some blocks first.", true, Color.INDIAN_RED, 2.0)
+		return
 	_color_index_100 += 1
 	_spawn_block(BLOCK_100_SCENE, _color_index_100, spawn_point100, _block_100_total)
 	_block_100_total += 1

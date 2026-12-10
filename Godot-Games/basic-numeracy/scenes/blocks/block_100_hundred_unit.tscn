@@ -10,7 +10,9 @@ size = Vector2(472, 472)
 unit_val = 100
 
 [node name="BlockCollision" parent="." index="0" unique_id=398573458]
+position = Vector2(240, 240)
 shape = SubResource("RectangleShape2D_ritus")
 
 [node name="BlockSprite" parent="." index="1" unique_id=982503133]
+position = Vector2(240, 240)
 texture = ExtResource("2_ndjvq")
